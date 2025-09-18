@@ -1,0 +1,172 @@
+/* 🎨 Paleta y estilos base */
+:root {
+  --bg: linear-gradient(135deg, #fceabb, #f8b500);
+  --card-bg: #ffffff;
+  --accent: #ff3c38;
+  --accent-dark: #e62e2e;
+  --text: #222;
+  --muted: #555;
+  --shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+/* 📌 Contenedor */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* 🏷️ Título */
+h1 {
+  text-align: center;
+  color: var(--accent-dark);
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔘 Controles */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.controls label {
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.controls input[type='number'],
+.controls input[type='search'] {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 2px solid #ddd;
+  outline: none;
+  transition: border-color 0.2s;
+  font-size: 0.95rem;
+}
+
+.controls input[type='number']:focus,
+.controls input[type='search']:focus {
+  border-color: var(--accent);
+}
+
+.controls button {
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.controls button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* 📢 Estado */
+#status {
+  text-align: center;
+  margin: 10px 0 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* 🟨 Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* 🃏 Tarjeta Pokémon */
+.card {
+  background: var(--card-bg);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+.card h2 {
+  margin: 6px 0 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--accent-dark);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ⚠️ Sin resultados */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-style: italic;
+}
+
+/* 📱 Responsivo */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .controls input,
+  .controls button {
+    width: 100%;
+    max-width: 250px;
+  }
+}
